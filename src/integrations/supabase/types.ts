@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "13.0.5"
   }
   public: {
     Tables: {
@@ -21,6 +21,7 @@ export type Database = {
           descricao: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -42,6 +43,7 @@ export type Database = {
           id: string
           nome: string | null
         }
+        ComputedFields: never
         Insert: {
           cod?: number | null
           estado_id?: string | null
@@ -75,6 +77,7 @@ export type Database = {
           uf: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           captacao_id?: string | null
@@ -132,6 +135,7 @@ export type Database = {
           new_value: string | null
           old_value: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by?: string | null
@@ -174,6 +178,7 @@ export type Database = {
           telefone: string | null
           uf: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo: boolean
           captacao_id?: string | null
@@ -260,6 +265,7 @@ export type Database = {
           updated_by: string | null
           valor_premio: number | null
         }
+        ComputedFields: never
         Insert: {
           captacao_caminho_indicacao?: string | null
           captacao_canal_outro?: string | null
@@ -435,6 +441,7 @@ export type Database = {
           numero_cotacao: string
           old_value: string | null
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by?: string | null
@@ -497,6 +504,7 @@ export type Database = {
           unidade_id: string | null
           valor_premio: number | null
         }
+        ComputedFields: never
         Insert: {
           captacao_id?: string | null
           change_type?: string
@@ -564,6 +572,7 @@ export type Database = {
           nome: string | null
           sigla: string | null
         }
+        ComputedFields: never
         Insert: {
           cod?: number | null
           id: string
@@ -590,6 +599,7 @@ export type Database = {
           tipo_meta_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -651,6 +661,7 @@ export type Database = {
           produtor_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ano: number
           created_at?: string
@@ -715,6 +726,7 @@ export type Database = {
           papel: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo_prod?: string | null
@@ -757,6 +769,7 @@ export type Database = {
           tipo_indicacao: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cidade?: string | null
           cliente_indicado?: string | null
@@ -805,6 +818,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -841,6 +855,7 @@ export type Database = {
           regra: string | null
           segmento: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo: string
@@ -882,6 +897,7 @@ export type Database = {
           tipo_produtor: string
           valor_premio: number
         }
+        ComputedFields: never
         Insert: {
           ano: number
           cnpj?: string | null
@@ -943,6 +959,7 @@ export type Database = {
           observacoes: string | null
           total_valor: number
         }
+        ComputedFields: never
         Insert: {
           ano: number
           arquivo_nome?: string | null
@@ -976,6 +993,7 @@ export type Database = {
           nome: string
           ordem: number | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo: string
@@ -1002,6 +1020,7 @@ export type Database = {
           descricao: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo: string
@@ -1025,6 +1044,7 @@ export type Database = {
           descricao: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -1047,6 +1067,7 @@ export type Database = {
           descricao: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           codigo: string
@@ -1073,6 +1094,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -1100,6 +1122,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1121,6 +1144,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           confirmed_date?: string
           created_at?: string
@@ -1146,6 +1170,7 @@ export type Database = {
           segurado: string | null
           uf: string | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean | null
           cidade?: string | null
@@ -1166,8 +1191,14 @@ export type Database = {
       }
     }
     Functions: {
-      generate_cotacao_number: { Args: never; Returns: string }
-      get_current_user_role: { Args: never; Returns: string }
+      generate_cotacao_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      get_current_user_role: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_produtor_email: { Args: { _produtor_id: string }; Returns: string }
       util_parse_br_timestamptz: {
         Args: { tz?: string; v: string }
