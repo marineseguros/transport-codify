@@ -7,7 +7,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { TrendingUp, TrendingDown, Users, Target, DollarSign, FileText, Clock, Zap, Eye, RefreshCw } from "lucide-react";
 import { type Cotacao } from "@/hooks/useSupabaseData";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { ProdutorDetailModal } from "./ProdutorDetailModal";
@@ -71,7 +70,7 @@ export function TopProdutoresModal({
             </DialogTitle>
           </DialogHeader>
 
-          <ScrollArea className="max-h-[70vh] pr-4">
+          <div className="max-h-[70vh] pr-4 overflow-y-auto">
             <div className="space-y-4">
               {/* Summary KPIs */}
               <div className="grid grid-cols-2 md:grid-cols-5 gap-3 p-3 bg-muted/30 rounded-lg">
@@ -223,7 +222,7 @@ export function TopProdutoresModal({
                 </div>
               </div>
             </div>
-          </ScrollArea>
+          </div>
         </DialogContent>
       </Dialog>
 

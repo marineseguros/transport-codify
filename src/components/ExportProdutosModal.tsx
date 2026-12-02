@@ -23,7 +23,6 @@ import { Download, Loader2, ChevronDown, ChevronRight, Calendar } from "lucide-r
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import * as XLSX from "xlsx";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { DatePickerInputString } from "@/components/ui/date-picker-input";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -328,7 +327,7 @@ export function ExportProdutosModal({ open, onOpenChange }: ExportProdutosModalP
           </DialogDescription>
         </DialogHeader>
 
-        <ScrollArea className="flex-1 pr-4">
+        <div className="flex-1 pr-4 overflow-y-auto min-h-0">
           <div className="space-y-4 py-4">
             {/* Tipo de Relatório */}
             <div className="space-y-2">
@@ -521,7 +520,7 @@ export function ExportProdutosModal({ open, onOpenChange }: ExportProdutosModalP
               </CollapsibleContent>
             </Collapsible>
           </div>
-        </ScrollArea>
+        </div>
 
         <DialogFooter className="pt-4 border-t">
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>

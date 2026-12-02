@@ -1,7 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
 import { Search, History } from 'lucide-react';
 import { useState, useMemo } from 'react';
@@ -68,7 +67,7 @@ export function HistoricoGeralModal({ open, onOpenChange, auditLog, loading }: H
           </div>
 
           {/* Table */}
-          <ScrollArea className="h-[calc(85vh-240px)] rounded-md border">
+          <div className="h-[calc(85vh-240px)] rounded-md border overflow-y-auto">
             {loading ? (
               <div className="flex items-center justify-center py-8">
                 <p className="text-sm text-muted-foreground">Carregando histórico...</p>
@@ -124,7 +123,7 @@ export function HistoricoGeralModal({ open, onOpenChange, auditLog, loading }: H
                 </TableBody>
               </Table>
             )}
-          </ScrollArea>
+          </div>
         </div>
       </DialogContent>
     </Dialog>

@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { Download, FileSpreadsheet } from 'lucide-react';
 import { toast } from 'sonner';
 import * as XLSX from 'xlsx';
@@ -165,7 +164,7 @@ export const ExportMetasProdutosModal = ({ isOpen, onClose, metas }: ExportMetas
           </DialogTitle>
         </DialogHeader>
 
-        <ScrollArea className="max-h-[60vh] pr-4">
+        <div className="max-h-[60vh] pr-4 overflow-y-auto">
           <div className="space-y-6 py-4">
             {/* Filters */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -238,7 +237,7 @@ export const ExportMetasProdutosModal = ({ isOpen, onClose, metas }: ExportMetas
               <p><strong>{selectedColumns.length}</strong> coluna(s) selecionada(s)</p>
             </div>
           </div>
-        </ScrollArea>
+        </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>

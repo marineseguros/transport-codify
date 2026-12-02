@@ -23,7 +23,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useProdutores } from '@/hooks/useSupabaseData';
 import { logger } from '@/lib/logger';
 import { Plus, X, Check } from 'lucide-react';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 
 interface TipoMeta {
@@ -425,7 +424,7 @@ const MetaModal = ({ meta, isOpen, onClose, onSuccess, tiposMeta, onTiposMetaCha
           <DialogTitle>Nova Meta (Criação em Lote)</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmitBatch}>
-          <ScrollArea className="max-h-[60vh] pr-4">
+          <div className="max-h-[60vh] pr-4 overflow-y-auto">
             <div className="space-y-5 py-4">
               {/* Produtores - Badge Selection */}
               <div className="space-y-2">
@@ -590,7 +589,7 @@ const MetaModal = ({ meta, isOpen, onClose, onSuccess, tiposMeta, onTiposMetaCha
                 </p>
               </div>
             </div>
-          </ScrollArea>
+          </div>
 
           <DialogFooter className="mt-4">
             <Button type="button" variant="outline" onClick={onClose} disabled={loading}>

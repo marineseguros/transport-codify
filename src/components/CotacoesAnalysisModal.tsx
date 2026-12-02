@@ -11,7 +11,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Download, BarChart3, FileSpreadsheet, TrendingUp, TrendingDown, Clock, CheckCircle, XCircle, RefreshCw, Calendar, ListFilter } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -628,7 +627,7 @@ export function CotacoesAnalysisModal({ open, onOpenChange }: CotacoesAnalysisMo
                 </Button>
               </CardHeader>
               <CardContent className="flex-1 overflow-hidden p-0">
-                <ScrollArea className="h-[calc(100vh-520px)] min-h-[200px]">
+                <div className="h-[calc(100vh-520px)] min-h-[200px] overflow-y-auto">
                   {isLoading ? (
                     <div className="flex items-center justify-center h-32">
                       <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-primary"></div>
@@ -725,7 +724,7 @@ export function CotacoesAnalysisModal({ open, onOpenChange }: CotacoesAnalysisMo
                       </TableBody>
                     </Table>
                   )}
-                </ScrollArea>
+                </div>
               </CardContent>
             </Card>
           </TabsContent>
@@ -739,7 +738,7 @@ export function CotacoesAnalysisModal({ open, onOpenChange }: CotacoesAnalysisMo
               <CardTitle className="text-sm text-cyan-700 dark:text-cyan-400 font-semibold">Por Mês</CardTitle>
             </CardHeader>
             <CardContent className="p-2">
-              <ScrollArea className="h-[100px]">
+              <div className="h-[100px] overflow-y-auto">
                 {Object.entries(summary.byMes).length === 0 ? (
                   <p className="text-sm text-muted-foreground text-center py-2">Sem dados</p>
                 ) : (
@@ -754,7 +753,7 @@ export function CotacoesAnalysisModal({ open, onOpenChange }: CotacoesAnalysisMo
                       ))}
                   </div>
                 )}
-              </ScrollArea>
+              </div>
             </CardContent>
           </Card>
 
@@ -764,7 +763,7 @@ export function CotacoesAnalysisModal({ open, onOpenChange }: CotacoesAnalysisMo
               <CardTitle className="text-sm text-indigo-700 dark:text-indigo-400 font-semibold">Por Produtor</CardTitle>
             </CardHeader>
             <CardContent className="p-2">
-              <ScrollArea className="h-[100px]">
+              <div className="h-[100px] overflow-y-auto">
                 {Object.entries(summary.byProdutor).length === 0 ? (
                   <p className="text-sm text-muted-foreground text-center py-2">Sem dados</p>
                 ) : (
@@ -780,7 +779,7 @@ export function CotacoesAnalysisModal({ open, onOpenChange }: CotacoesAnalysisMo
                       ))}
                   </div>
                 )}
-              </ScrollArea>
+              </div>
             </CardContent>
           </Card>
 
@@ -790,7 +789,7 @@ export function CotacoesAnalysisModal({ open, onOpenChange }: CotacoesAnalysisMo
               <CardTitle className="text-sm text-teal-700 dark:text-teal-400 font-semibold">Por Grupo/Ramo</CardTitle>
             </CardHeader>
             <CardContent className="p-2">
-              <ScrollArea className="h-[100px]">
+              <div className="h-[100px] overflow-y-auto">
                 {Object.entries(summary.byRamoGroup).length === 0 ? (
                   <p className="text-sm text-muted-foreground text-center py-2">Sem dados</p>
                 ) : (
@@ -805,7 +804,7 @@ export function CotacoesAnalysisModal({ open, onOpenChange }: CotacoesAnalysisMo
                       ))}
                   </div>
                 )}
-              </ScrollArea>
+              </div>
             </CardContent>
           </Card>
         </div>

@@ -5,7 +5,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { FileText, Building, Calendar, DollarSign, MapPin } from "lucide-react";
 import { type Cotacao } from "@/hooks/useSupabaseData";
 
@@ -125,7 +124,7 @@ export function ClientesStatusDetailPopup({
           </DialogTitle>
         </DialogHeader>
 
-        <ScrollArea className="max-h-[70vh] pr-4">
+        <div className="max-h-[70vh] pr-4 overflow-y-auto">
           <div className="space-y-4">
             {/* Summary */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3 p-3 bg-muted/30 rounded-lg">
@@ -222,7 +221,7 @@ export function ClientesStatusDetailPopup({
               </div>
             )}
           </div>
-        </ScrollArea>
+        </div>
       </DialogContent>
     </Dialog>
   );

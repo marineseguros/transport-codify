@@ -47,7 +47,6 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useProdutores } from '@/hooks/useSupabaseData';
 import { logger } from '@/lib/logger';
 import { cn } from '@/lib/utils';
-import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface MetaPremio {
   id: string;
@@ -489,7 +488,7 @@ const MetasPremio = () => {
             </DialogDescription>
           </DialogHeader>
 
-          <ScrollArea className="max-h-[60vh] pr-4">
+          <div className="max-h-[60vh] pr-4 overflow-y-auto">
             <div className="space-y-6 py-4">
               {editingMeta ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -602,7 +601,7 @@ const MetasPremio = () => {
                 </div>
               </div>
             </div>
-          </ScrollArea>
+          </div>
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsModalOpen(false)} disabled={saving}>Cancelar</Button>

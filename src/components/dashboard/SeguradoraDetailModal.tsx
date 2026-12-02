@@ -1,7 +1,6 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Building, DollarSign, TrendingUp, Target, Award, BarChart3, Eye, ChevronDown, ChevronUp, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
@@ -61,7 +60,7 @@ export function SeguradoraDetailModal({
           </DialogTitle>
         </DialogHeader>
         
-        <ScrollArea className="max-h-[calc(90vh-100px)] pr-4">
+        <div className="max-h-[calc(90vh-100px)] pr-4 overflow-y-auto">
           <div className="space-y-6">
             {/* KPIs Gerais */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -303,7 +302,7 @@ export function SeguradoraDetailModal({
               </Card>
             </div>
           </div>
-        </ScrollArea>
+        </div>
       </DialogContent>
     </Dialog>
   );
