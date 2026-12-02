@@ -35,6 +35,7 @@ interface ExportCotacoesModalProps {
 const COLUMN_GROUPS = {
   "Colunas": [
     { key: "numero_cotacao", label: "Número Cotação" },
+    { key: "data_cotacao", label: "Data Cotação" },
     { key: "data_fechamento", label: "Data Fechamento" },
     { key: "inicio_vigencia", label: "Início Vigência" },
     { key: "segurado", label: "Segurado" },
@@ -159,6 +160,7 @@ export function ExportCotacoesModal({ open, onOpenChange }: ExportCotacoesModalP
   const getColumnValue = (cotacao: any, key: string): string => {
     const map: Record<string, () => string> = {
       numero_cotacao: () => cotacao.numero_cotacao || "",
+      data_cotacao: () => formatDate(cotacao.data_cotacao),
       data_fechamento: () => formatDate(cotacao.data_fechamento),
       inicio_vigencia: () => formatDate(cotacao.inicio_vigencia),
       segurado: () => cotacao.segurado || cotacao.cliente?.segurado || "",
