@@ -1,40 +1,31 @@
-## Objetivo
+# Reutilizar e-mail de produtor inativo
 
-Ajustar o modal **Importar Realizado de Prêmio - 2026** para refletir as regras confirmadas e tornar mais claro que os dados importados são **independentes** de tudo o que já existe na plataforma.
+## Situação confirmada
+- A imagem mostra o cadastro de **Produtor**, não a criação de uma conta de acesso.
+- Thayla está inativa, com o e-mail `comercial1@marineseguros.com.br` e código 38.
+- A regra atual impede repetir o e-mail mesmo quando o cadastro anterior está inativo.
+- Cotações, metas e realizado estão vinculados ao identificador do produtor, permitindo preservar os históricos separados.
 
-## Regras confirmadas
+## Solução proposta
+1. Permitir reutilizar um e-mail quando os cadastros anteriores com esse endereço estiverem inativos, mantendo **apenas um produtor ativo por e-mail**.
+2. Manter Thayla inativa, sem excluir, renomear ou transferir suas cotações, metas e valores para Marcelo.
+3. Permitir cadastrar Marcelo Thomas com o mesmo e-mail e código 47 pelo formulário atual, criando um identificador próprio.
+4. Mostrar uma mensagem clara quando o e-mail já pertencer a outro produtor ativo. Bloquear também a reativação da Thayla enquanto Marcelo estiver ativo com esse e-mail.
+5. Ajustar a identificação do produtor na tela de Cotações para considerar o cadastro ativo e seu identificador, evitando confundir Marcelo com a Thayla pelo e-mail compartilhado. Preservar as permissões atuais e a leitura dos históricos.
 
-1. A importação grava **apenas** em `realizado_premio` e `realizado_premio_importacoes`. Nenhuma outra tabela (`cotacoes`, `metas_premio`, `clientes`, `produtores`, etc.) é tocada.
-2. Os dados da planilha são a **fonte da verdade do Realizado**, separados do realizado calculado a partir de cotações fechadas.
-3. A tabela "Análise Mensal de Prêmio" exibirá duas visões:
-   - **Expectativa** → `metas_premio`
-   - **Realizado** → `realizado_premio` (planilha)
+## Detalhes técnicos
+- Substituir a restrição global `produtores_email_key` por um índice único parcial sobre `lower(btrim(email))`, somente para registros com `ativo = true`, por migração do Supabase.
+- A consulta confirmou que não há e-mails normalizados duplicados entre os produtores ativos; repetir a verificação antes da migração.
+- Normalizar o e-mail enviado pelo formulário e tratar o erro de duplicidade na criação, edição e reativação.
+- Em `Cotacoes.tsx`, alinhar a indicação de exclusão permitida ao identificador do produtor ativo; a política existente no banco já considera `prod.ativo = true`.
+- Não alterar tabelas de usuários, senhas, regras de acesso no banco ou registros comerciais existentes.
 
-## Mudanças no modal `ImportRealizadoModal.tsx`
+## Validação
+- Testar que um inativo e um ativo podem compartilhar o e-mail.
+- Testar que dois ativos não podem compartilhar o e-mail, inclusive com diferenças de maiúsculas ou espaços.
+- Testar que reativar o cadastro anterior é bloqueado enquanto o novo estiver ativo.
+- Conferir que o histórico da Thayla permanece vinculado a ela e que a identificação do produtor ativo aponta para Marcelo.
+- Validar o salvamento e a leitura pela tela com sessão autorizada; se não houver sessão disponível, informar essa limitação e não apresentar um teste simulado como validação real.
 
-1. **Tornar "Substituir" o padrão fixo** (sempre selecionado) — conforme escolha do usuário.
-2. **Remover a opção "Adicionar"** do modal para evitar duplicidade acidental em reimportações.
-3. **Adicionar nota informativa** logo abaixo do título:
-   > "Esta importação afeta apenas os dados de Realizado (planilha). Nenhum valor de cotações, metas ou outras áreas da plataforma é alterado."
-4. **Mensagem contextual de primeira importação**: se `linhas_processadas` do ano = 0, exibir badge "Primeira importação do ano — nenhum dado anterior será substituído". Caso contrário, exibir "Última importação: {data} — {N} linhas serão substituídas".
-
-## Mudanças na edge function `import-realizado-premio`
-
-- Fixar `modo = 'substituir'` no servidor (ignorar campo do payload), já que o modal não enviará mais a opção.
-- Manter o registro em `realizado_premio_importacoes` para histórico.
-
-## O que NÃO muda
-
-- Schema do banco (tabelas já isoladas).
-- Tabela "Análise Mensal de Prêmio" e suas colunas Realizado/Realizado Acumulado.
-- Lógica de agregação por mês + Produtor Cotador + Ramo.
-
-## Resposta direta às suas perguntas
-
-- **Está configurado desta forma?** Sim. As tabelas são totalmente isoladas e a primeira importação entrará "crua".
-- **Vai substituir algum valor já feito?** **Não.** "Substituir" apaga apenas registros anteriores de `realizado_premio` do ano selecionado. Como não há nenhum, a primeira importação é puramente um insert. Cotações, metas e demais dados da plataforma permanecem intactos.
-
-## Arquivos alterados
-
-- `src/components/dashboard/ImportRealizadoModal.tsx`
-- `supabase/functions/import-realizado-premio/index.ts`
+## Limite deste ajuste
+Este ajuste libera o **cadastro comercial de produtor**. Não cria nem transfere uma conta de login e não modifica senhas; essa transferência exige uma ação separada caso Marcelo também precise assumir o acesso antigo.
