@@ -13,6 +13,7 @@ import { formatCPFCNPJ } from "@/utils/csvUtils";
 import { format, isValid, parseISO } from "date-fns";
 import { cn } from "@/lib/utils";
 import { logger } from "@/lib/logger";
+import { findActiveProdutorByEmail } from "@/lib/produtorIdentity";
 
 // Campos de detalhamento da captação (limpos ao trocar o tipo de captação)
 const EMPTY_CAPTACAO_DETALHES = {
@@ -251,11 +252,9 @@ export const CotacaoModal = ({ isOpen, onClose, cotacao, mode = "create", onSave
       // Find current user in produtores list to set as default cotador
       // Try to match by email first, then by name if available
       const currentUserProdutor =
-        activeProdutores.find(
-          (p) =>
-            (p.email && user?.email && p.email.toLowerCase() === user.email.toLowerCase()) ||
-            (p.nome && user?.nome && p.nome.toLowerCase().includes(user.nome.toLowerCase())),
-        ) || activeProdutores[0]; // Fallback to first produtor if no match
+        findActiveProdutorByEmail(activeProdutores, user?.email) ||
+        activeProdutores.find(p => p.nome && user?.nome && p.nome.toLowerCase().includes(user.nome.toLowerCase())) ||
+        activeProdutores[0]; // Fallback to first produtor if no match
 
 
       // Format dates in local timezone

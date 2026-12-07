@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 import { Produtor } from '@/types';
 import { Switch } from '@/components/ui/switch';
 import { logger } from '@/lib/logger';
+import { normalizeProdutorEmail, getProdutorSaveError } from '@/lib/produtorIdentity';
 
 interface ProdutorModalProps {
   produtor: Produtor | null;
@@ -54,7 +55,7 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
           .from('produtores')
           .update({
             nome: formData.nome,
-            email: formData.email,
+            email: normalizeProdutorEmail(formData.email),
             codigo_prod: formData.codigo_prod,
             ativo: formData.ativo,
           })
@@ -68,10 +69,10 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
           .from('produtores')
           .insert({
             nome: formData.nome,
-            email: formData.email,
+            email: normalizeProdutorEmail(formData.email),
             codigo_prod: formData.codigo_prod,
             papel: 'Produtor',
-            ativo: true,
+            ativo: formData.ativo,
           });
 
         if (error) throw error;
@@ -80,9 +81,9 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
 
       onSuccess();
       onClose();
-    } catch (error: any) {
+    } catch (error: unknown) {
       logger.error('Error saving produtor:', error);
-      toast.error(error.message || 'Erro ao salvar produtor');
+      toast.error(getProdutorSaveError(error));
     } finally {
       setLoading(false);
     }

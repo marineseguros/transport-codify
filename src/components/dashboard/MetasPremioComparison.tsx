@@ -7,6 +7,7 @@ import { logger } from "@/lib/logger";
 import { getDaysInMonth, getDate } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { getRegraRamo } from '@/lib/ramoClassification';
+import { filterCotacoesByProdutorOrigem } from '@/lib/produtorIdentity';
 import { ImportRealizadoModal } from "./ImportRealizadoModal";
 import {
   Table,
@@ -51,6 +52,7 @@ interface Cotacao {
   data_fechamento: string | null;
   inicio_vigencia: string | null;
   ramo_id: string | null;
+  produtor_origem_id: string | null;
   produtor_origem?: {nome: string;email: string;} | null;
 }
 
@@ -367,7 +369,7 @@ export const MetasPremioComparison = ({
 
       const { data: cotacoesData, error: cotacoesError } = await supabase.
       from('cotacoes').
-      select(`id, valor_premio, status, data_fechamento, inicio_vigencia, ramo_id, produtor_origem:produtores!cotacoes_produtor_origem_id_fkey(nome, email)`).
+      select(`id, valor_premio, status, data_fechamento, inicio_vigencia, ramo_id, produtor_origem_id, produtor_origem:produtores!cotacoes_produtor_origem_id_fkey(nome, email)`).
       in('status', ['Negócio fechado', 'Fechamento congênere']).
       gte('data_fechamento', yearStart).
       lte('data_fechamento', yearEnd);
@@ -408,13 +410,7 @@ export const MetasPremioComparison = ({
   // Calculate monthly prizes using recurrent logic
   const monthlyPrizes = useMemo(() => {
     // Filter cotacoes by produtor if needed
-    let filteredCotacoes = cotacoes;
-    if (selectedProdutorIds.length > 0) {
-      const selectedProdutoresEmails = produtores.
-      filter((p) => selectedProdutorIds.includes(p.id)).
-      map((p) => p.email);
-      filteredCotacoes = cotacoes.filter((c) => c.produtor_origem?.email && selectedProdutoresEmails.includes(c.produtor_origem.email));
-    }
+    const filteredCotacoes = filterCotacoesByProdutorOrigem(cotacoes, selectedProdutorIds);
 
     // Calculate FIRST INVOICE only for "Realizado" mensal (primeiras faturas)
     const totalMonthlyFirstInvoice = new Array(12).fill(0);
@@ -449,7 +445,7 @@ export const MetasPremioComparison = ({
     });
 
     return { monthly: totalMonthlyFirstInvoice, accumulated };
-  }, [cotacoes, ramos, targetYear, selectedProdutorIds, produtores]);
+  }, [cotacoes, ramos, targetYear, selectedProdutorIds]);
 
   // Calculate monthly comparison
   const monthlyComparison = useMemo(() => {

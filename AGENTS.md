@@ -1,1 +1,3 @@
 Use the shared MultiSelect with opt-in multi-mode and selected chips for row-level multi-reason forms, so other filters retain their existing single-selection behavior.
+Use produtorIdentity helpers to resolve the active producer by normalized email and attribute quote ownership and premium filtering by producer ID; inactive producers may share emails without inheriting each other's history.
+Enforce normalized producer-email uniqueness only for active rows with the database's partial unique index; this makes creation, editing and reactivation race-safe without rewriting historical records.

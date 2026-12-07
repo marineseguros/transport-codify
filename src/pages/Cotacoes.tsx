@@ -41,7 +41,8 @@ import { CotacoesAnalysisModal } from "@/components/CotacoesAnalysisModal";
 import { DeclinioMassaModal } from "@/components/DeclinioMassaModal";
 import { PaginationControls } from "@/components/ui/pagination-controls";
 import { useAuth } from "@/contexts/AuthContext";
-import { useCotacoes, useAllCotacoesAuditLog, type Cotacao } from "@/hooks/useSupabaseData";
+import { useCotacoes, useAllCotacoesAuditLog, useProdutores, type Cotacao } from "@/hooks/useSupabaseData";
+import { findActiveProdutorByEmail, cotacaoBelongsToProdutor } from "@/lib/produtorIdentity";
 import { parseCsvFile } from "@/utils/csvUtils";
 import { toast } from "sonner";
 import { csvRowSchema } from "@/lib/validations";
@@ -51,6 +52,7 @@ import { DateRange } from "react-day-picker";
 
 const Cotacoes = () => {
   const { user } = useAuth();
+  const { produtores: todosProdutores } = useProdutores();
   const {
     cotacoes,
     loading,
@@ -365,13 +367,9 @@ const Cotacoes = () => {
   const canProducerDeleteCotacao = (cotacao: Cotacao) => {
     if (user?.papel !== "Produtor") return false;
 
-    // Verifica se o produtor é o criador da cotação
-    const userEmail = user?.email;
-    return (
-      cotacao.produtor_origem?.email === userEmail ||
-      cotacao.produtor_negociador?.email === userEmail ||
-      cotacao.produtor_cotador?.email === userEmail
-    );
+    // O e-mail identifica apenas o produtor ativo; o histórico pertence ao ID original.
+    const produtorAtual = findActiveProdutorByEmail(todosProdutores, user?.email);
+    return cotacaoBelongsToProdutor(cotacao, produtorAtual?.id);
   };
 
   const handleSort = (field: string) => {

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { findActiveProdutorByEmail } from '@/lib/produtorIdentity';
 
 export interface Profile {
   id: string;
@@ -378,12 +379,19 @@ export function useCotacoesAcompanhamento(userEmail?: string, userPapel?: string
       const isProdutorOrOperacional = userPapel === 'Produtor' || userPapel === 'Operacional';
       
       if (isProdutorOrOperacional && userEmail) {
-        const { data: produtorData } = await supabase
-          .from('produtores')
-          .select('id')
-          .eq('email', userEmail)
-          .eq('ativo', true)
-          .maybeSingle();
+        const activeProdutores: { id: string; email: string; ativo: boolean }[] = [];
+        for (let offset = 0; ; offset += 1000) {
+          const { data, error } = await supabase
+            .from('produtores')
+            .select('id, email, ativo')
+            .eq('ativo', true)
+            .order('id')
+            .range(offset, offset + 999);
+          if (error) throw error;
+          activeProdutores.push(...(data || []));
+          if (!data || data.length < 1000) break;
+        }
+        const produtorData = findActiveProdutorByEmail(activeProdutores, userEmail);
         
         if (produtorData) {
           produtorId = produtorData.id;
