@@ -21,7 +21,6 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
   const [formData, setFormData] = useState({
     nome: '',
     email: '',
-    telefone: '',
     codigo_prod: '',
     ativo: true,
   });
@@ -31,7 +30,6 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
       setFormData({
         nome: produtor.nome || '',
         email: produtor.email || '',
-        telefone: produtor.telefone || '',
         codigo_prod: produtor.codigo_prod || '',
         ativo: produtor.ativo ?? true,
       });
@@ -39,7 +37,6 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
       setFormData({
         nome: '',
         email: '',
-        telefone: '',
         codigo_prod: '',
         ativo: true,
       });
@@ -58,7 +55,6 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
           .update({
             nome: formData.nome,
             email: formData.email,
-            telefone: formData.telefone,
             codigo_prod: formData.codigo_prod,
             ativo: formData.ativo,
           })
@@ -73,7 +69,6 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
           .insert({
             nome: formData.nome,
             email: formData.email,
-            telefone: formData.telefone,
             codigo_prod: formData.codigo_prod,
             papel: 'Produtor',
             ativo: true,
@@ -119,15 +114,6 @@ export function ProdutorModal({ produtor, isOpen, onClose, onSuccess }: Produtor
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               required
-            />
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="telefone">Telefone</Label>
-            <Input
-              id="telefone"
-              value={formData.telefone}
-              onChange={(e) => setFormData({ ...formData, telefone: e.target.value })}
             />
           </div>
 

@@ -237,7 +237,6 @@ const Produtores = () => {
                 <TableHead>Código</TableHead>
                 <TableHead>Nome</TableHead>
                 <TableHead>Email</TableHead>
-                <TableHead>Telefone</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Data de Cadastro</TableHead>
                 <TableHead className="text-right">Ações</TableHead>
@@ -251,7 +250,6 @@ const Produtores = () => {
                   </TableCell>
                   <TableCell className="font-medium">{produtor.nome}</TableCell>
                   <TableCell>{produtor.email || '-'}</TableCell>
-                  <TableCell>{produtor.telefone || '-'}</TableCell>
                   <TableCell>
                     <Badge variant={produtor.ativo ? "success-alt" : "secondary"}>
                       {produtor.ativo ? 'Ativo' : 'Inativo'}
